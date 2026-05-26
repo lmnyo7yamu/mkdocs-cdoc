@@ -40,13 +40,9 @@ jobs:
         run: |
           pylint mkdocs_cdoc/ --disable=C0114,C0115,C0116,R0903,R0913,R0914,R0915,C0301,W0511 --exit-zero
 
-      - name: Unit and integration tests
+      - name: Unit and integration tests with coverage
         run: |
-          pytest tests/ -v --tb=short
-
-      - name: Coverage report
-        run: |
-          pytest tests/ --cov=mkdocs_cdoc --cov-report=term-missing --cov-report=xml
+          pytest tests/ -v --tb=short --cov=mkdocs_cdoc --cov-report=term-missing --cov-report=xml
 
       - name: Build validation
         run: |
